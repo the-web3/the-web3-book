@@ -1,0 +1,1477 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>The Web3 A4 PPT 演示文稿</title>
+    <style>
+        @page {
+            size: A4;
+            margin: 15mm;
+        }
+        
+        * {
+            box-sizing: border-box;
+        }
+        
+        body {
+            margin: 0;
+            padding: 0;
+            font-family: 'PingFang SC', 'Microsoft YaHei', 'Helvetica Neue', Arial, sans-serif;
+            line-height: 1.6;
+            color: #333;
+            background: linear-gradient(135deg, #f8fbff 0%, #f0f8ff 100%);
+        }
+        
+        .slide {
+            width: 210mm;
+            height: 297mm;
+            padding: 8mm 10mm;
+            margin: 0 auto 20px;
+            background: white;
+            box-shadow: 0 4px 20px rgba(0, 168, 107, 0.1);
+            page-break-after: always;
+            position: relative;
+            overflow: visible;
+        }
+        
+        .slide:last-child {
+            page-break-after: auto;
+        }
+        
+        
+        .slide-header {
+            position: relative;
+            margin-bottom: 10px;
+            padding-bottom: 6px;
+        }
+        
+        
+        h1 {
+            font-size: 24px;
+            font-weight: 600;
+            margin: 0 0 12px 0;
+            background: linear-gradient(135deg, #00A86B, #0099FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        h2 {
+            font-size: 16px;
+            font-weight: 600;
+            margin: 8px 0 4px 0;
+            color: #00A86B;
+        }
+        
+        h3 {
+            font-size: 18px;
+            font-weight: 500;
+            margin: 15px 0 8px 0;
+            color: #0099FF;
+        }
+        
+        p {
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 12px 0;
+            text-align: justify;
+        }
+        
+        .intro-text {
+            font-size: 12px;
+            font-weight: 400;
+            line-height: 1.6;
+            color: #444;
+        }
+        
+        ul {
+            margin: 10px 0;
+            padding-left: 16px;
+        }
+        
+        li {
+            font-size: 14px;
+            line-height: 1.7;
+            margin: 8px 0;
+            position: relative;
+        }
+        
+        ul > li::before {
+            content: '';
+            position: absolute;
+            left: -15px;
+            top: 12px;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #00A86B, #0099FF);
+        }
+        
+        .highlight-box {
+            background: linear-gradient(135deg, rgba(0, 168, 107, 0.05), rgba(0, 153, 255, 0.05));
+            border: 0.5px solid rgba(0, 168, 107, 0.2);
+            border-radius: 6px;
+            padding: 12px;
+            margin: 12px 0;
+            position: relative;
+        }
+        
+        .highlight-box::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(135deg, #00A86B, #0099FF);
+            border-radius: 2px;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 10px;
+            margin: 10px 0;
+        }
+        
+        .stat-item {
+            background: linear-gradient(135deg, rgba(0, 168, 107, 0.08), rgba(0, 191, 255, 0.08));
+            padding: 8px;
+            border-radius: 6px;
+            text-align: center;
+        }
+        
+        .stat-number {
+            font-size: 16px;
+            font-weight: 700;
+            background: linear-gradient(135deg, #00A86B, #0099FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .stat-label {
+            font-size: 9px;
+            color: #666;
+            margin-top: 3px;
+        }
+        
+        .link {
+            background: linear-gradient(135deg, #00A86B, #0099FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-decoration: none;
+            font-weight: 500;
+        }
+        
+        .link:hover {
+            text-decoration: underline;
+        }
+        
+        .url-text {
+            background: linear-gradient(135deg, #00A86B, #0099FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .course-section {
+            background: linear-gradient(135deg, rgba(0, 168, 107, 0.03), rgba(0, 191, 255, 0.03));
+            border-radius: 6px;
+            padding: 6px;
+            margin: 4px 0;
+            border: 0.5px solid rgba(0, 168, 107, 0.1);
+        }
+        
+        .ab-layout {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 6px;
+            align-items: start;
+        }
+        
+        .ab-column {
+            display: flex;
+            flex-direction: column;
+            height: 100%;
+        }
+        
+        .ab-column .course-item {
+            margin: 4px 0;
+            flex: 1;
+        }
+        
+        .course-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            background: linear-gradient(135deg, #00A86B, #0099FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .course-item {
+            background: white;
+            padding: 8px;
+            margin: 4px 0;
+            border-radius: 4px;
+            border-left: 2px solid #00A86B;
+            box-shadow: 0 1px 4px rgba(0, 168, 107, 0.15);
+        }
+        
+        .course-subtitle {
+            font-size: 11px;
+            font-weight: 700;
+            color: #00A86B;
+            margin-bottom: 4px;
+            text-transform: uppercase;
+            letter-spacing: 0.3px;
+        }
+        
+        .course-content {
+            font-size: 10px;
+            line-height: 1.4;
+            color: #555;
+        }
+        
+        .gradient-text {
+            background: linear-gradient(135deg, #00A86B, #0099FF);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-weight: 600;
+        }
+        
+        .highlight-number {
+            font-weight: 700;
+            color: #00A86B;
+            font-size: 11px;
+        }
+        
+        .key-info {
+            background: linear-gradient(135deg, rgba(0, 168, 107, 0.1), rgba(0, 191, 255, 0.05));
+            border: 0.5px solid rgba(0, 168, 107, 0.2);
+            border-radius: 4px;
+            padding: 8px;
+            margin: 6px 0;
+        }
+        
+        .section-divider {
+            height: 1px;
+            background: linear-gradient(90deg, #00A86B, #0099FF);
+            margin: 8px 0;
+            border-radius: 1px;
+        }
+        
+        @media print {
+            body {
+                background: white;
+            }
+            
+            .slide {
+                box-shadow: none;
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- 新封面页 -->
+    <div class="slide" style="background: linear-gradient(135deg, #fdfdff 0%, #fafcff 50%, #f6faff 100%); color: #333; display: flex; flex-direction: column; justify-content: center; align-items: center; text-align: center; position: relative; overflow: hidden;">
+        <!-- 简洁背景装饰 -->
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0.15;">
+            <!-- 左上大圆 -->
+            <div style="position: absolute; top: -100px; left: -100px; width: 300px; height: 300px; border-radius: 50%; background: radial-gradient(circle, rgba(0,168,107,0.1), transparent);"></div>
+            <!-- 右下大圆 -->
+            <div style="position: absolute; bottom: -150px; right: -150px; width: 400px; height: 400px; border-radius: 50%; background: radial-gradient(circle, rgba(0,153,255,0.08), transparent);"></div>
+            <!-- 中间小圆装饰 -->
+            <div style="position: absolute; top: 30%; right: 20%; width: 80px; height: 80px; border-radius: 50%; background: radial-gradient(circle, rgba(0,191,255,0.1), transparent);"></div>
+        </div>
+        
+        <!-- 右下角内容区域 -->
+        <div style="position: absolute; bottom: 100px; right: 40px; display: flex; flex-direction: column; align-items: center; text-align: center;">
+            <!-- 文字 -->
+            <p style="font-size: 14px; color: #666; margin: 0 0 10px 0; font-weight: 400;">
+                加入 TheWeb3 社区
+            </p>
+            
+            <!-- 微信二维码 -->
+            <div style="width: 160px; height: 160px; border-radius: 8px; overflow: hidden; box-shadow: 0 4px 12px rgba(0,168,107,0.2);">
+                <img src="assets/images/wechat.png" alt="微信二维码" style="width: 100%; height: 100%; object-fit: cover;">
+            </div>
+        </div>
+
+        <div style="position: relative; z-index: 2;">
+            <!-- LOGO -->
+            <div style="margin-bottom: 60px;">
+                <img src="assets/images/logo-party-dark.png" alt="TheWeb3 Logo" style="width: 400px; height: auto;">
+            </div>
+            
+            <!-- 描述文案区域 -->
+            <div style="max-width: 500px; margin: 0 auto; text-align: center;">
+                
+                <p style="font-size: 18px; line-height: 1.8; margin: 0 0 30px 0; color: #666; font-weight: 400;">
+                    开启您的 <span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Web3</span> 技术之旅<br>
+                    与 <span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">300+</span> 优秀开发者和 <span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600; border: none; text-decoration: none; outline: none;">60+</span> 产品经理共同成长<br>
+                    构建去中心化未来
+                </p>
+                
+            </div>
+        </div>
+        
+        <div style="position: absolute; bottom: 40px; left: 50%; transform: translateX(-50%); font-size: 12px; color: #aaa; display: flex; align-items: center; font-weight: 400;">
+            <span>The Web3 社区</span>
+            <span style="margin: 0 12px; color: #ccc;">|</span>
+            <span>教育培训</span>
+            <span style="margin: 0 12px; color: #ccc;">|</span>
+            <span>去中心化审计</span>
+            <span style="margin: 0 12px; color: #ccc;">|</span>
+            <span>Web3投资</span>
+        </div>
+    </div>
+
+    <!-- 给Web3学生的一封信 -->
+    <div class="slide" style="background: linear-gradient(135deg, #fdfdff 0%, #fafcff 50%, #f6faff 100%); padding: 25px 15px 40px 15px; height: 297mm; box-sizing: border-box; overflow: hidden;">
+        <!-- 背景装饰 -->
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0.04;">
+            <div style="position: absolute; top: -40px; left: -40px; width: 120px; height: 120px; border-radius: 50%; background: radial-gradient(circle, rgba(0,168,107,0.1), transparent);"></div>
+            <div style="position: absolute; bottom: -60px; right: -60px; width: 160px; height: 160px; border-radius: 50%; background: radial-gradient(circle, rgba(0,153,255,0.08), transparent);"></div>
+        </div>
+
+        <!-- 页面内容 -->
+        <div style="position: relative; z-index: 2; max-width: 180mm; margin: 0cm auto 0 auto; height: calc(100% - 40px);">
+            <!-- 标题 -->
+            <div style="text-align: center; margin-bottom: 10px; margin-top: 0.5cm;">
+                <h1 style="font-size: 22px; font-weight: 600; margin: 0 0 6px 0; background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 0.8px;">
+                    写给每一位正在学习 Web3 的同学
+                </h1>
+                <div style="width: 60px; height: 2px; background: linear-gradient(90deg, #00A86B, #0099FF); margin: 0 auto; border-radius: 1px;"></div>
+            </div>
+
+            <!-- 信件内容 -->
+            <div style="font-size: 13px !important; line-height: 1.2; color: #444; letter-spacing: 0px;">
+                <p style="margin: 0 0 8px 0; text-align: left; font-size: 13px !important;">当你点开这封信，也许是出于好奇，也许还在犹豫是否要迈进这个新兴的行业。无论如何，你都值得花几分钟读完——因为这不仅是一份职业选择，更是一场面向未来的旅程。</p>
+
+                <h3 style="color: #00A86B; margin: 8px 0 3px 0; font-size: 18px; font-weight: 600; letter-spacing: 0.5px;">一.为什么选择 Web3</h3>
+                <p style="margin: 0 0 4px 0; text-align: left; font-size: 13px !important;">如果说 <span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Web1</span> 给予我们"信息获取的自由"，<span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Web2</span> 赋予我们"社交与表达的自由"，那么 <span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Web3</span> 带来的，则是"数据与价值的主权"。</p>
+                <p style="margin: 0 0 3px 0; text-align: left; font-size: 13px !important;"><span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span>数据主权：数据不再完全归属于中心化平台，而是能够真正由你自己掌控。</p>
+                <p style="margin: 0 0 3px 0; text-align: left; font-size: 13px !important;"><span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span>价值流动：价值不再局限于货币，而是通过区块链技术在全球范围内自由流转。</p>
+                <p style="margin: 0 0 3px 0; text-align: left; font-size: 13px !important;"><span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span>信任机制：信任不再依赖中介，而是由代码和共识机制来保障。</p>
+                <p style="margin: 0 0 6px 0; text-align: left; font-size: 13px !important;">从 <span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Bitcoin、Ethereum、Solana</span> 等公链，到 <span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Layer2</span> 与 <span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">DA</span> 技术的蓬勃发展，再到 <span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">DeFi、DePin、RWA、PayFi</span>，从链上游戏到去中心化社交，全球无数开发者、创业者与投资人正涌入这个领域，新的机会正以惊人的速度诞生。</p>
+
+                <h3 style="color: #00A86B; margin: 8px 0 3px 0; font-size: 18px; font-weight: 600; letter-spacing: 0.5px;">二.行业趋势</h3>
+                <p style="margin: 0 0 3px 0; text-align: left; font-size: 13px !important;"><span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span>基础设施持续完善：公链、<span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Layer2</span>、应用链、跨链协议、预言机（<span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Oracle</span>）等不断突破性能瓶颈，为上层应用奠定坚实基础。</p>
+                <p style="margin: 0 0 3px 0; text-align: left; font-size: 13px !important;"><span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span>应用场景加速落地：金融科技、游戏、数字身份、供应链、内容创作等行业正在被 <span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Web3</span> 重新定义。</p>
+                <p style="margin: 0 0 3px 0; text-align: left; font-size: 13px !important;"><span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span>监管逐步明朗：各国政策从模糊走向确立，反而为行业带来更稳定的发展预期。</p>
+                <p style="margin: 0 0 6px 0; text-align: left; font-size: 13px !important;"><span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span>人才需求旺盛：不仅需要区块链开发，还需要产品经理、运营、市场、法律合规等多元化人才。</p>
+
+                <h3 style="color: #00A86B; margin: 8px 0 3px 0; font-size: 18px; font-weight: 600; letter-spacing: 0.5px;">三.就业前景</h3>
+                <p style="margin: 0 0 3px 0; text-align: left; font-size: 13px !important;">进入 <span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Web3</span>，并不意味着成为"币圈投机者"，而是踏上一条全新的职业赛道。</p>
+                <p style="margin: 0 0 3px 0; text-align: left; font-size: 13px !important;"><span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span>技术方向：中心化与去中心化钱包、硬件钱包、<span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">MPC</span>（多方安全计算）托管系统、智能合约(<span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Solidity, Move, Rust</span>)、公链底层协议研发、密码学协议研究、区块链后端、<span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Web3</span> 大前端等。</p>
+                <p style="margin: 0 0 3px 0; text-align: left; font-size: 13px !important;"><span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span>产品与运营：中心化交易所业务/增长产品经理，钱包、公链与 <span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Dapp</span> 业务产品经理/增长型产品经理等、<span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Web3</span> 投资与投研。</p>
+                <p style="margin: 0 0 3px 0; text-align: left; font-size: 13px !important;"><span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span>衍生岗位：市场运营经理、合规顾问、业务拓展、代币经济模型设计师等。</p>
+                <p style="margin: 0 0 6px 0; text-align: left; font-size: 13px !important;">多家区块链招聘平台的数据表明，<span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Web3</span> 岗位的平均薪资普遍高于传统互联网，且远程工作的机会更多、更灵活。</p>
+
+                <h3 style="color: #00A86B; margin: 8px 0 3px 0; font-size: 18px; font-weight: 600; letter-spacing: 0.5px;">四.给你的建议</h3>
+                <p style="margin: 0 0 3px 0; text-align: left; font-size: 13px !important;"><span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span>打好基础：理解区块链原理，熟悉智能合约与钱包使用，这是入场的第一步。</p>
+                <p style="margin: 0 0 3px 0; text-align: left; font-size: 13px !important;"><span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span>保持好奇：<span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Web3</span> 世界日新月异，新的协议与产品层出不穷。</p>
+                <p style="margin: 0 0 3px 0; text-align: left; font-size: 13px !important;"><span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span>融入社区：积极参与黑客松、线上社区和行业活动，真正的机会往往在交流中出现。</p>
+                <p style="margin: 0 0 6px 0; text-align: left; font-size: 13px !important;"><span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span>着眼长远：不要被短期价格波动干扰，你是来建设未来的，而不是追逐投机的浪潮。</p>
+
+                <h3 style="color: #00A86B; margin: 8px 0 3px 0; font-size: 18px; font-weight: 600; letter-spacing: 0.5px;">五.写在最后</h3>
+                <p style="margin: 0 0 3px 0; text-align: left; font-size: 13px !important;">未来五到十年，<span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Web3</span> 或将如同 <strong>1995 年</strong>的互联网，从小众走向主流。今天的选择，将决定你是否能在下一轮技术浪潮中成为真正的建设者。</p>
+                <p style="margin: 0 0 3px 0; text-align: left; font-size: 13px !important;">愿你带着热情与耐心，勇敢踏上这片新的土地，</p>
+                <p style="margin: 0 0 3px 0; text-align: left; font-size: 13px !important;">并在 <span style="background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600;">Web3</span> 的旅程中，找到属于自己的价值与未来。</p>
+                <p style="margin: 0 0 6px 0; text-align: left; font-size: 13px !important;">愿你所踏之处，皆是星辰大海。</p>
+
+            </div>
+            <!-- Logo in bottom right corner -->
+            <div style="position: absolute; bottom: -20px; right: 20px; opacity: 0.8;">
+                <img src="assets/images/logo-dark.png" alt="Logo" style="height: 20px; width: auto;">
+                <!-- Text positioned above and to the right of logo -->
+                <p style="position: absolute; top: -65px; right: 0; margin: 0; text-align: right; color: #666; font-style: italic; font-size: 9px; white-space: nowrap;">
+                    此致<br>
+                    —— 每一位走在路上的同行者
+                </p>
+            </div>
+        </div>
+    </div>
+
+    <!-- 社区简介页 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h1>TheWeb3社区简介</h1>
+        </div>
+        
+        <div class="highlight-box">
+            <p class="intro-text">The Web3 是一个专注于 Web3 技术解决方案设计与开发的社区，主要为个人提供 Web3 教育培训服务，同时为企业提供技术支持与定制化培训服务。我们还提供 Web3 项目安全审计、投研分析以及项目孵化等全方位支持。该社区由三大核心板块组成：The Web3 社区、The Web3 安全实验室和 The Web3 资本。</p>
+        </div>
+        
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">300+</div>
+                <div class="stat-label">优秀开发工程师</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">60+</div>
+                <div class="stat-label">卓越产品经理</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">200万+</div>
+                <div class="stat-label">美元投资金额</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">20+</div>
+                <div class="stat-label">知名项目审计</div>
+            </div>
+        </div>
+        
+        <div class="key-info">
+            <p class="intro-text">截至目前，The Web3 社区的教育培训板块已成功为 Web3 行业输送超过 <span class="highlight-number">300</span> 名优秀开发工程师和 <span class="highlight-number">60+</span> 位卓越产品经理。同时，The Web3 安全实验室已对多个知名项目进行安全审计，包括 <strong>RootHash、Manta、DappLink、FishCake 和 Parapack</strong> 等。在投资领域，The Web3 资本已累计向多个项目投资超过 <span class="highlight-number">200万</span> 美元，持续推动行业创新与可持续发展。</p>
+        </div>
+        
+        <h2>业务板块</h2>
+        <div class="ab-layout">
+            <div class="ab-column">
+                <div class="course-item">
+                    <div class="course-subtitle">1. 教育培训板块（The Web3 Education）</div>
+                    <div class="course-content">
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>The Web3 Book：</strong>转行 Web3 <span class="highlight-number">100</span> 问，Web3 面试宝典，区块链基础、产品、钱包、智能合约、公链系列丛书。<br><span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>Github:</strong> <span class="url-text">https://github.com/the-web3-book</span>
+                    </div>
+                </div>
+                
+                <div class="course-item">
+                    <div class="course-subtitle">培训课程体系</div>
+                    <div class="course-content">
+                        <div style="margin-bottom: 8px;"><span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>技术培训课程：</strong>系统涵盖 钱包、智能合约、公链 等核心模块，注重实践与底层逻辑，帮助学员快速具备开发与落地能力。</div>
+                        <div><span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>产品与投研培训课程：</strong>覆盖 Web3 全生态，以技术思维解析产品底层实现，帮助学员全面理解产品上层设计和底层业务实现</div>
+                    </div>
+                </div>
+                
+                <div class="course-item">
+                    <div class="course-subtitle">主要 Github 仓库</div>
+                    <div class="course-content">
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>主库：</strong><span class="url-text">https://github.com/the-web3</span><br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>合约库：</strong><span class="url-text">https://github.com/the-web3-contracts</span><br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>公链库：</strong><span class="url-text">https://github.com/the-web3-chain</span><br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>产品库：</strong><span class="url-text">https://github.com/the-web3-product</span>
+                    </div>
+                </div>
+                
+                <div class="course-item">
+                    <div class="course-subtitle">线上平台与社媒</div>
+                    <div class="course-content">
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>官网：</strong><span class="url-text">https://thewebthree.xyz</span><br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>推特：</strong><span class="url-text">https://x.com/0xtheweb3</span><br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>小红书：</strong>TheWeb3Dao<br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>B 站：</strong>The Web3 社区<br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>微信公众号：</strong>The Web3Dao
+                    </div>
+                </div>
+            </div>
+            
+            <div class="ab-column">
+                <div class="course-item">
+                    <div class="course-subtitle">2. 安全实验室（The Web3 Security Labs）</div>
+                    <div class="course-content">
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>Github:</strong> <span class="url-text">https://github.com/theweb3-security-labs</span><br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>推特：</strong> <span class="url-text">https://x.com/0xTheWeb3Labs</span><br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>战略合作伙伴：</strong>已与 <span class="highlight-number">RootHash、Manta、DappLink、FishCake、Parapack</span> 等建立战略合作，共同推进 Web3 安全体系建设与落地。
+                    </div>
+                </div>
+                
+                <div class="course-item">
+                    <div class="course-subtitle">3. 资本板块（The Web3 Capital）</div>
+                    <div class="course-content">
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>推特：</strong><span class="url-text">https://x.com/theWeb3Capital</span><br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>投资方向：</strong>二级市场投资 & 私募量化产品<br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>运营状态：</strong>目前已有灰度产品在运行
+                    </div>
+                </div>
+                
+                <div class="course-item">
+                    <div class="course-subtitle">4. 未来发展规划</div>
+                    <div class="course-content">
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>The Web3 官网：</strong>打造一流的知识分享与社区平台<br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>课程体系：</strong>保持 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AI</span> + <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Web3</span> 技术前沿，巩固华语社区<span class="highlight-number">第一</span><br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>RootHash 孵化：</strong>集"钱包 + 交易 + 量化 + 游戏小程序"的综合平台<br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>The Web3 Capital：</strong>深耕二级市场与量化投资<br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">The Web3 Security Lab</span>：</strong><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AI</span> 加去中心化审计，持续提升行业安全能力<br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong>The Web3 Book：</strong>构建全球最系统化的 Web3 知识体系
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Web3 人才市场分析页 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h1><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Web3</span> 人才市场趋势分析</h1>
+        </div>
+        
+        <div class="highlight-box">
+            <h2>Web3 钱包成为市场新导向，人才需求激增</h2>
+            <p class="intro-text">钱包作为 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Web3</span> 核心入口，正向简单易用、智能化方向发展。<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">RWA</span>（现实资产上链）和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">PayFI</span>（支付金融）等热门赛道依赖钱包技术，推动企业对钱包开发人才需求激增。同时，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">MPC</span> 托管钱包、<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AA</span> 钱包等创新技术落地，使钱包开发成为 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Web3</span> 最具前景的技术领域之一。</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h2>应用链崛起，链上开发者新机遇</h2>
+            <p class="intro-text">去中心化交易所（<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DEX</span>）逐渐取代中心化交易所，成为未来交易基础设施。传统 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Dapp</span> 受限于公链性能瓶颈，应用链（<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AppChain</span>）的兴起促使更多企业选择搭建专属区块链，如 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">UniChain</span>、<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DodoChain</span>、<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DydxChain</span> 等。这意味着 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Web3</span> 开发者的机会不再局限于单一公链，而扩展至更广阔的生态，智能合约、链上数据分析、跨链技术的需求将持续增长。</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h2><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AI</span> + <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Web3</span> 结合，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AI Agent</span> 赋能新一代应用</h2>
+            <p class="intro-text"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AI</span> 正快速渗透 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Web3</span>, <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AI Agent</span> 已成为交互创新的重要趋势；钱包、去中心化交易、量化交易等场景广泛采用 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AI Agent</span>, 提升用户体验; <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">The Web3</span> 培训课程特别引入 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AI</span> + <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Web3</span> 方向, 帮助开发者掌握前沿技术, 抢占市场先机。</p>
+        </div>
+        
+        <div class="highlight-box">
+            <h2>Web3 全面型技术人才紧缺，开发者竞争力显著提升</h2>
+            <p class="intro-text">当前，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Web3</span> 领域技术人才仍供不应求，掌握 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Web3</span> 技术的工程师具备显著竞争优势；企业急需应用链开发、钱包开发、智能合约开发、安全审计、数据分析等方向的专业人才了；尤其是熟练掌握钱包开发、智能合约（<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Solidity</span>、<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Rust</span>、<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Move</span>、<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">WASM</span>）和应用链开发的全栈 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Web3</span> 工程师，更是市场稀缺。</p>
+        </div>
+        
+        
+        <div class="ab-layout">
+            <div class="ab-column">
+                <div class="course-item">
+                    <div class="course-subtitle" style="font-size: 22px;">一. 为什么选择 The Web3 社区</div>
+                    <div class="course-content">
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong style="color: #00A86B;">课程体系全面：</strong>涵盖公链(<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Layer1</span>, <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Layer2</span>, <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Layer3</span>, <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Bitcoin</span>, <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Ethereum</span> 和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">cosmos</span> 等生态)、钱包(交易所钱包， <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Web3</span> 去中心化钱包，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">MPC</span> 托管系统等)、智能合约、跨链、数据分析，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DEFI</span>,  重新质押, <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">RWA</span>, <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">PayFI</span> 等关键技术领域，紧跟行业最新发展趋势。<br><br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong style="color: #00A86B;">实战驱动学习：</strong>所有课程内容基于企业级 Web3 项目实战，帮助学员真正掌握 Web3 开发能力。<br><br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong style="color: #00A86B;">导师经验丰富：</strong>课程由资深 Web3 开发者、知名项目 CTO、Web3 投研专家共同打造，提供一线行业经验。<br><br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong style="color: #00A86B;">高质量就业保障：</strong>The Web3 社区已帮助众多学员进入 Web3 领域，斩获高薪 Offer，部分学员已进入顶级公链、钱包、交易所、DeFi 项目 工作。<br><br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong style="color: #00A86B;">社群支持 & 资源对接：</strong>课程结束后，仍可进入 The Web3 专业开发者社群，获得行业动态、求职推荐、资源合作等长期支持。
+                    </div>
+                </div>
+            </div>
+            
+            <div class="ab-column">
+                <div class="course-item">
+                    <div class="course-subtitle" style="font-size: 22px;">二. 课程特色</div>
+                    <div class="course-content">
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong style="color: #00A86B;">引入了多种公链使用的编程语言 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Golang</span>：</strong>通过学习 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Go</span> 语言的基础与实战，学员将掌握构建 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Web3</span> 项目所需的编程技能，特别是在区块链开发 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">L2</span> 和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">L3</span> 应用链。<br><br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong style="color: #00A86B;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DappLink</span> 钱包抽象，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Dapp</span> 抽象和链抽象：</strong>这些实战环节将帮助学员理解如何高效地使用 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DappLink</span> 工具进行项目构建，快速部署钱包、去中心化应用及 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">L2/L3</span> 应用链。<br><br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong style="color: #00A86B;">主流项目的底层技术实现，项目部署与源码解读：</strong>通过分析并解读主流 Web3 项目的底层技术架构和源码，学员将深入了解 Web3 项目的设计与开发流程，掌握部署技巧及优化方法。<br><br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong style="color: #00A86B;">紧跟行业最新发展趋势：</strong>本期引入最新链上<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">KYC</span>, <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">RWA</span>, <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">PayFI</span>, <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">BTCFI</span> 等热门赛道进入课程。<br><br>
+                        <span style="display: inline-block; width: 6px; height: 6px; background: linear-gradient(135deg, #00A86B, #0099FF); border-radius: 50%; margin-right: 6px; vertical-align: middle;"></span><strong style="color: #00A86B;">多样化学习模式：</strong>本期课程提供线上与线下两种学习模式，满足不同学员的需求。对于那些希望深入学习 Web3，但由于时间、地点等原因无法参与线下课程的学员，我们提供灵活便捷的线上学习平台，确保每位学员都能享受高质量的教学资源。同时，线下课程将提供更直接的互动和实战经验，帮助学员在真实的环境中快速成长。无论你身在何处，都能轻松接触到 Web3 技术的前沿知识。
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 第二阶段：智能合约开发实战 & 第三阶段：钱包开发实战 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h1>区块链技术开发课程大纲</h1>
+        </div>
+        
+        <div class="course-section">
+            <div class="course-title">第一阶段：区块链基础篇</div>
+            
+            <div class="course-item" style="margin: 8px 0;">
+                <div class="course-content" style="font-size: 12px; line-height: 1.6;">
+                    什么是区块链, 区块链特性分析<br>
+                    区块链的发展历史分析<br>
+                    区块，账户，交易和节点等组成结构<br>
+                    区块链共识算法简介<br>
+                    点对点通信协议详解<br>
+                    区块链基础密码学理论<br>
+                    区块链的基本数据结构解析<br>
+                    <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Token</span>, 钱包，智能合约，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">NFT</span> 和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Defi</span> 解析<br>
+                    联盟链，公链，跨链，模块区块链<br>
+                    <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">L1</span>, <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">L2</span> 和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">L3</span> 链的基本结构分析<br>
+                    链抽象技术解决方案剖析
+                </div>
+            </div>
+        </div>
+        
+        <div class="course-section">
+            <div class="course-title">第二阶段：智能合约开发实战</div>
+            
+            <div class="ab-layout">
+                <div class="ab-column">
+                    <div class="course-subtitle" style="font-size: 14px; margin-bottom: 8px; color: #00A86B;">EVM 链链上开发板块</div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">Solidity 基础语法</div>
+                        <div class="course-content">
+                            智能合约简介，合约文件结构讲解，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Remix</span> 使用初体验，数据类型，循环分支控制，函数与事件，函数选择器，抽象合约，接口和库，合约异常处理，变量的作用域和数据存储，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Solidiy</span> 内存布局
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">Solidity 高级特性</div>
+                        <div class="course-content">
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">call</span>, <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">delegatecall</span>, <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">staticcall</span> 和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">multicall</span> 使用详解，跨合约调用方式，常见的<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">address(this)</span>，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">tx.origin</span> 和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">msg.sender</span> 语句解释，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">CREATE</span> 与 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">CREATE2</span> 底层实现，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Solidity</span> 内联汇编<br>
+                            合约的升级方式：迁移升级，透明代理升级，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">UUPS</span> 升级，钻石代理，信标代理<br>
+                            合约的最小代理底层实现，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">OZ</span> 代码库讲解，基于 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">OZ</span> 发行第一个 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">ERC20</span> 代币，使用 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Go</span> 代码 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">bind abi</span> 的方式调用<br>
+                            以太坊智能合约监听的方式：<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">The Graph</span> 合约事件监听，使用 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Go</span> 合约事件监听<br>
+                            使用 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">NodeJs</span> 和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Go</span> 代码调用合约
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">Solidity 开发工具</div>
+                        <div class="course-content">
+                            怎么选择靠谱的 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">RPC</span> 节点服务，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Foundry</span> 和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Hardhat</span> 使用实战，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Chainlink</span> 预言机，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">VRF</span> 项目底层实现剖析
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">基础项目实战</div>
+                        <div class="course-content">
+                            代币与 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">NFT</span> 项目实战，合约事件监听器开发实战，金库合约开发实战，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">EventFi</span> 项目实战
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">进阶实战</div>
+                        <div class="course-content">
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">LST/LSD</span> 项目实战，跨链桥项目实战，质押项目实战，跨链多重质押项目实战，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">VRF</span> 项目实战
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">源码解读与实战</div>
+                        <div class="course-content">
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">EigenLayer</span> 源码解读，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Symbiotic</span> 源码解读，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Defi</span> 项目实战：稳定币理论讲解，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Compound</span> 源码解读，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Uniswap</span> 源码解读，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">linch</span> 源码解读，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DyDx</span>源码解读，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AA</span> 钱包源码解读，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Gnosis</span> 源码解读，合约审计和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">MEV</span>，深入剖析 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DappLink</span> 一键发应用技术解决方案
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ab-column">
+                    <div class="course-subtitle" style="font-size: 14px; margin-bottom: 8px; color: #00A86B;">Solana 链上开发板块</div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">Rust 编程语言学习</div>
+                        <div class="course-content">
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Rust</span> <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Web3</span> 行业的地位分析，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Rust</span> 核心语法与基础编程，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Rust</span> 进阶与高级特性<br>
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Rust</span> 项目实战：基于 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Web</span> 框架的项目目实战，实现 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">grpc server</span> 和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">client</span>，使用 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Rust</span> 开发 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Solana json-rpc</span> 实战
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">Solana 核心技术</div>
+                        <div class="course-content">
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Solana</span> 基本原理解析，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Solana</span> 区块数据组织结构，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Solana</span> 共识算法和出块流程详解，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Solana</span> 账户体系介绍，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Solana</span> 智能合约，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Solana</span> 钱包开发实战
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">Anchor 框架开发</div>
+                        <div class="course-content">
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Anchor</span> 框架基础概念讲解，基于 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Anchor</span> 开发自己的第一个项目，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Spl-Token</span> 和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">NFT</span>详细节介绍，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Solana</span> 发行自己的第一个代币
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">Solana 项目实战</div>
+                        <div class="course-content">
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Solana</span> 上 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">NFT</span> 项目开发实战，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Solana</span> 去中心化随机数开发实战，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Solana</span> 合约事件监听开发实战，基于 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Solana</span> 开发 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Dex</span> 项目实战，基于 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Solana</span> 开发质押借贷协议项目实战
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+    </div>
+
+    <!-- 第三阶段：钱包开发实战 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h1>区块链技术开发课程大纲</h1>
+        </div>
+        
+        <div class="course-section" style="margin-top: 2px;">
+            <div class="course-title">第三阶段：钱包开发实战</div>
+            
+            <div class="ab-layout">
+                <div class="ab-column">
+                    <div class="course-item">
+                        <div class="course-subtitle">区块链 Web3 钱包基本概念</div>
+                        <div class="course-content">
+                            区块链 Web3 钱包基本概念
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">区块链 Web3 钱包的类别</div>
+                        <div class="course-content">
+                            区块链 Web3 钱包的类别
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">探索不同类别的钱包底层实现机制</div>
+                        <div class="course-content">
+                            交易所钱包<br>
+                            去中心化钱包<br>
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">MPC</span> 钱包<br>
+                            硬件钱包<br>
+                            多签钱包<br>
+                            抽象账户钱包
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">钱包基础密码学算法理论与代码实战</div>
+                        <div class="course-content">
+                            密码学发展简史<br>
+                            对称加密<br>
+                            非对称加密算法<br>
+                            单向散列函数<br>
+                            BLS 和 Schnnor 签名算法<br>
+                            门限共享秘密算法<br>
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">MPC</span> 算法
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">不同类别的钱包的密钥管理方式</div>
+                        <div class="course-content">
+                            不同类别的钱包的密钥管理方式
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">Top100 链钱包离线地址生成和离线签名实战</div>
+                        <div class="course-content">
+                            Top100 链钱包离线地址生成和离线签名实战
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ab-column">
+                    <div class="course-item">
+                        <div class="course-subtitle">Golang 编程语言基础与项目实战</div>
+                        <div class="course-content">
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Golang</span> 编程语言基础与项目实战
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">多链交易所钱包开发实战</div>
+                        <div class="course-content">
+                            多链交易所钱包开发实战
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">多链 MPC 托管钱包开发实战</div>
+                        <div class="course-content">
+                            多链 MPC 托管钱包开发实战
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">多功能 HD 钱包开发实战</div>
+                        <div class="course-content">
+                            多功能 HD 钱包开发实战
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">Layer3 托管钱包开发实战</div>
+                        <div class="course-content">
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Layer3</span> 托管钱包开发实战
+                        </div>
+                    </div>
+                    
+                    <div class="course-item">
+                        <div class="course-subtitle">深入剖析 DappLink 一键发钱包技术解决方案</div>
+                        <div class="course-content">
+                            深入剖析 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DappLink</span> 一键发钱包技术解决方案
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="highlight-box" style="margin-top: 3cm;">
+            <p class="intro-text gradient-text">课程结语：通过全面的钱包开发实战训练，学员将掌握从密钥管理到多链钱包的完整开发技能，具备构建安全可靠的 Web3 钱包产品的专业能力。</p>
+        </div>
+    </div>
+
+    <!-- 第四阶段：公链开发实战 -->
+    <div class="slide">
+        <div class="slide-header">
+            <h1>区块链技术开发课程大纲</h1>
+        </div>
+        
+        <div class="course-section">
+            <div class="course-title">第四阶段：公链开发实战</div>
+            
+            <!-- 横版三个组件框 -->
+            <div style="display: flex; gap: 12px; margin-bottom: 12px;">
+                <div class="course-item" style="flex: 1; padding: 8px; border-left: 3px solid #5b7ea8; background: #fafcff;">
+                    <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600; margin-bottom: 6px;">公链基础知识</div>
+                    <div class="course-content" style="font-size: 11px; line-height: 1.3;">
+                        公链基础知识
+                    </div>
+                </div>
+
+                <div class="course-item" style="flex: 1; padding: 8px; border-left: 3px solid #00A86B; background: #fafcff;">
+                    <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600; margin-bottom: 6px;">模块化区块链理念深入</div>
+                    <div class="course-content" style="font-size: 11px; line-height: 1.3;">
+                        模块化区块链理念深入
+                    </div>
+                </div>
+
+                <div class="course-item" style="flex: 1; padding: 8px; border-left: 3px solid #5b7ea8; background: #fafcff;">
+                    <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600; margin-bottom: 6px;">全面解析区块链共识算法</div>
+                    <div class="course-content" style="font-size: 11px; line-height: 1.3;">
+                        全面解析区块链共识算法
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第二行横版三个组件框 -->
+            <div style="display: flex; gap: 12px; margin-bottom: 12px;">
+                <div class="course-item" style="flex: 1; padding: 8px; border-left: 3px solid #00A86B; background: #fafcff;">
+                    <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600; margin-bottom: 6px;">深入理解零知识证明算法</div>
+                    <div class="course-content" style="font-size: 11px; line-height: 1.3;">
+                        深入理解零知识证明算法
+                    </div>
+                </div>
+
+                <div class="course-item" style="flex: 1; padding: 8px; border-left: 3px solid #5b7ea8; background: #fafcff;">
+                    <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600; margin-bottom: 6px;">网络协议与数据库</div>
+                    <div class="course-content" style="font-size: 11px; line-height: 1.3;">
+                        网络协议与数据库
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- 竖版两个组件框 -->
+            <div style="display: flex; gap: 12px;">
+                <div class="course-item" style="flex: 1; padding: 12px; border-left: 3px solid #5b7ea8; background: #fafcff;">
+                    <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600; margin-bottom: 8px;">BITCOIN 及其生态项目</div>
+                    <div class="course-content" style="font-size: 10px; line-height: 1.4;">
+                        <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Bitcoin</span> 脚本编程<br>
+                        <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Taproot</span> 的底层实现机制<br>
+                        深入学习 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">BRC20</span> 协议<br>
+                        铭文, 符石 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Indexer</span> 开发实战<br>
+                        深入学习 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">RGB/RGB++</span>协议<br>
+                        <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Babylon</span> 比特币质押协议
+                    </div>
+                </div>
+
+                <div class="course-item" style="flex: 1; padding: 12px; border-left: 3px solid #00A86B; background: #fafcff;">
+                    <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600; margin-bottom: 8px;">ETHEREUM 及其生态项目</div>
+                    <div class="course-content" style="font-size: 10px; line-height: 1.4;">
+                        <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Ethereum</span> 底层实现剖析与源码解读<br><br>
+                        <strong><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Layer2</span></strong><br>
+                        <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">OpStack</span> 底层实现剖析与源码解淡<br>
+                        基于 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">OpStack</span> 开发公链项目实战<br>
+                        <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">PolygonZkEvm</span> 底展实现制析与源码解读<br>
+                        基于 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">PolygonCDK</span> 开发公链项目实战<br>
+                        各大 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Layer2</span> 的官方桥源码解读<br><br>
+                        <strong><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DA</span>(数据可用层)</strong><br>
+                        <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">EigenDA</span> 底层实现剖析与源码解读<br>
+                        <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">L2</span> & <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">L3</span> 项目 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">RollUp</span> 数据到 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">EigenDA</span> 项目开发实战<br><br>
+                        链抽象之 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">RollUp</span> 模块项目设计与开发实战<br>
+                        链抽象之快速验证网络项目设计与开发实战
+                    </div>
+                </div>
+            </div>
+
+            <!-- 第二行竖版两个组件框 -->
+            <div style="display: flex; gap: 12px; margin-top: 12px;">
+                <div class="course-item" style="flex: 1; padding: 12px; border-left: 3px solid #00A86B; background: #fafcff;">
+                    <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600; margin-bottom: 8px;">COSMOS 及其生态项目</div>
+                    <div class="course-content" style="font-size: 10px; line-height: 1.4;">
+                        <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">CometBFT</span> 详细介绍<br>
+                        <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">CometBFT</span> 与 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Tendermint</span> 的关系<br>
+                        如何使用 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">ABCI</span> 与 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">CometBFT</span> 进行交互<br>
+                        <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Cosmos</span> 生态详解介绍<br>
+                        <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Cosmos Hub</span> 底层运行原理解析<br>
+                        理解 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Cosmos SDK</span> 架构原理与代码实现<br>
+                        <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Cosmos SDK</span> 模块化处理流程源码解读<br>
+                        深入理解 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">IBC</span> 跨链通信协议底层原理与代码实现<br>
+                        <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Interchain Security</span> 的代码实现与解析<br>
+                        <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Cosmos</span> 生态数据可用层项目 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Celestia</span> 底层原理与源码解读<br>
+                        基于 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">CometBFT</span> 开发简版区块链系统<br>
+                        快速搭建 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Cosmos Hub</span> 兼容链<br>
+                        基于 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Cosmos-SDK & CometBFT</span> 构建应用链<br>
+                        基于 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Cosmos-SDK & CometBFT</span> 构建 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DA</span>（数据可用性）层<br>
+                        <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Babylon</span> 项目核心原理和源码解读<br>
+                        <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">dYdX Chain</span> 项目核心原理和源码解读<br>
+                        <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DappLink Layer3</span> 技术解决方案
+                    </div>
+                </div>
+
+                <div class="course-item" style="flex: 1; padding: 12px; border-left: 3px solid #5b7ea8; background: #fafcff;">
+                    <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-weight: 600; margin-bottom: 8px;">深入剖析 DAPPLINK 一键发链技术解决方案</div>
+                    <div class="course-content" style="font-size: 10px; line-height: 1.4;">
+                        深入剖析 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DappLink</span> 一键发链技术解决方案
+                    </div>
+                </div>
+            </div>
+            
+        <div class="highlight-box" style="margin-top: 2cm;">
+            <p class="intro-text gradient-text">课程结语：通过四个阶段的系统学习，学员将全面掌握 Web3 技术栈，从区块链基础理论到公链开发实战，具备独立开发和维护 Web3 项目的能力。</p>
+        </div>
+        </div>
+    </div>
+
+    <!-- 产品投研课程大纲 -->
+    <div class="slide" style="background: linear-gradient(135deg, #fafcff 0%, #fcfaff 50%, #fffafc 100%);">
+        <div class="slide-header">
+            <h1 style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">产品投研课程大纲</h1>
+        </div>
+        
+        <div class="course-section" style="margin-top: 2px;">
+            <div class="course-title" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">1. 熟悉 Web3 产品形态与底层业务逻辑</div>
+            
+            <div class="course-item" style="border: 0.5px solid rgba(0, 0, 0, 0.1); border-radius: 8px; padding: 15px; background: #fafcff;">
+                <div class="ab-layout">
+                    <div class="ab-column">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">1.1 区块链基础知识</div>
+                        <div class="course-content">
+                            什么是区块链, 区块链特性分析，区块链常用的名词解释，区块链的发展历史分析，全面解析区块链共识算法，联盟链，公链，跨链，链抽象，区块，账户，交易等组成结构，区块链基础密码学理论，区块链的基本数据结构解析，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Token</span>, 钱包，智能合约，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">NFT</span> 和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Defi</span> 解析，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">L1, L2</span> 和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">L3</span> 链的基本结构分析
+                        </div>
+                        
+                        <div class="course-subtitle" style="margin-top: 10px; background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">1.2 钱包产品课程模块</div>
+                        <div class="course-content">
+                            不同种类型的钱包的密钥的管理机制，中心化钱包（交易所钱包）底层业务逻辑，去中心化钱包（<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">HD</span> 钱包）功能模块和底层实现，基于 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">CloudHSM</span> 的托管钱包底层实现与业务逻辑，基于 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">MPC</span> 的托管钱包底层实现与业务逻辑，硬件钱包底层实现与产品设计，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Gnosis Safe</span> 多签钱包产品分析，抽象账户（<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AA</span>）钱包底层业务逻辑，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DappLink</span> 一键发钱包产品全面解析，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DappLink</span> 一键发 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">MPC</span>托 管系统全面解析
+                        </div>
+                        
+                        <div class="course-subtitle" style="margin-top: 10px; background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">1.3 去中心化应用产品模块</div>
+                        <div class="course-content">
+                            去中心化交易所(<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">uniswap v1-V4</span>)产品底层实现分析，去中心化衍生品交易所(<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DyDx</span>)产品实现分析，聚合流动性平台 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">1Inch</span> 产品底层逻辑分析，质押借贷产品(<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Compound</span>)底层逻辑分析，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">NFT</span> 交易平台底层逻辑分析，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">LST/LSD</span> 产品业务流分析，重新质押协议与知名项目分析，深入剖析 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DappLink</span> 一键发去中心化可组合的应用
+                        </div>
+                    </div>
+                    
+                    <div class="ab-column">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">1.4 公链产品模块</div>
+                        <div class="course-content">
+                            公链代表项目(<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Bitcoin, Ethereum, Solana</span> 和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Cosmos</span>)底层实现及其生态分析，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Layer2</span> 代表项目(<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">OpStack</span> 和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">PolygonZkevm</span>)底层实现分析，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DA</span> 代表项目(<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">EigenDA, Celestia</span>)底层实现分析，知名项目官方跨链桥业务流分析，公链水龙头，浏览器和治理系统，深入剖析 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DappLink</span> 一键发链产品实现机制，深入剖析 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DappLink CCIP</span> 底层实现机制
+                        </div>
+                        
+                        <div class="course-subtitle" style="margin-top: 10px; background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">1.5 中心化交易所产品模块</div>
+                        <div class="course-content">
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">KYC</span> 产品业务流分析，交易系统撮合引擎底层实现逻辑，撮合引擎里面的订单管理和匹配策略，交易所统一账户与经典账户产品业务流分析，现货交易产品业务流分析，杠杆交易产品业务流分析，合约交易产品业务流分析，一笔交易在交易所里面的生命周期，期权产品业务流分析，做市商产品业务流分析，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">OTC</span> 产品业务流分析，量化交易产品业务流分析，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Staking</span> 理财产品业务流分析
+                        </div>
+                        
+                        <div class="course-subtitle" style="margin-top: 10px; background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">1.6 Web3 数据平台产品模块 & 代币经济模型</div>
+                        <div class="course-content">
+                            <strong style="color: #5b7ea8;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Web3</span> 数据平台产品模块：</strong>数据分析平台底层实现，业务监控平台底层实现，数字货币追踪系统底层实现，交易所风控平台底层实现<br>
+                            <strong style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">代币经济模型：</strong>代币经济模型设计原则，知名项目经济模型成王败寇分析
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        
+        <div class="course-section" style="margin: 8px 0;">
+            <div class="course-title" style="margin-bottom: 10px; background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 16px;">2. 产品设计实战</div>
+            
+            <div class="ab-layout" style="gap: 12px;">
+                <div class="ab-column">
+                    <div class="course-item" style="margin: 8px 0; padding: 12px; border-left: 2px solid #5b7ea8; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; font-weight: 600; font-size: 12px;">2.1 从 0 开始设计一款 Web3 钱包产品</div>
+                        <div class="course-content" style="font-size: 10px !important; line-height: 1.4; text-align: left;">
+                            本地设备的私钥管理方式，用户可以通过助记词 / 硬件钱包 / 社交恢复方式恢复账户，支持 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">MPC</span> 或 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AA</span> 方案提升安全性，多链多资产支持含 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">NFT</span>、铭文、符文、<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Meme</span> 支持，集成扫码、<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">U</span> 卡和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">POS</span> 机等支付的 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">PAYFI</span> 钱包，完备的行情服务与资产管理，闪兑和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Dapps</span> 的集成，兼容 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">WalletConnect、RainbowKit</span> 等钱包连接协议，基于 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AI agent</span> 易于使用的 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Web3</span> 钱包，完整的产品设计文档和简单的原型图
+                        </div>
+                    </div>
+                    
+                    <div class="course-item" style="margin: 8px 0; padding: 12px; border-left: 2px solid #00A86B; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; font-weight: 600; font-size: 12px;">2.2 从 0 开始设计一个 RWA 产品</div>
+                        <div class="course-content" style="font-size: 10px !important; line-height: 1.4; text-align: left;">
+                            链上 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">KYC</span> 产品业务设计，基于 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">BTC</span> 的去中心化 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">RWA</span> 平台产品业务流，基于 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">ETH</span> 的去中心化 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">RWA</span> 平台产品业务流，基于 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Solana</span> 的去中心化 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">RWA</span> 平台产品业务流，中心化交易所的实现 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">RWA</span> 的产品业务逻辑，支持多链多资产购买模式，完整的产品设计文档和简单的原型图
+                        </div>
+                    </div>
+                    
+                    <div class="course-item" style="margin: 8px 0; padding: 12px; border-left: 2px solid #5b7ea8; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; font-weight: 600; font-size: 12px;">2.3 从 0 开始设计支持多链多公司薪资发放产品</div>
+                        <div class="course-content" style="font-size: 10px !important; line-height: 1.4; text-align: left;">
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AI-agent</span> 指导发薪系统进行薪资发放，支持多链多资产发放薪资，通过 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DappLink CCIP</span> 进行跨链结算，采用流支付进行持续发薪，按月 / 周 / 日 定期触发支付，通过智能合约计算个人所得税并生成报税数据，链上 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">KYC</span> 进行合规身份验证，支持自动理财模式将薪资转入理财产品获取收益，允许员工选择 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">USDC / DAI / BTC / ETH</span> 进行多币种分发
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ab-column">
+                    <div class="course-item" style="margin: 8px 0; padding: 12px; border-left: 2px solid #00A86B; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; font-weight: 600; font-size: 12px;">2.4 从 0 开始设计链上保险系统产品</div>
+                        <div class="course-content" style="font-size: 10px !important; line-height: 1.4; text-align: left;">
+                            保险资金池基于 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">MPC</span> 托管系统进行管理，发生事件后保险持有者提交链上索赔申请，通过去中心化仲裁系统进行理赔判定，采用 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DAO</span> 机制进行投票决定保险条款修改，链上 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">KYC</span> 进行合规身份验证
+                        </div>
+                    </div>
+                    
+                    <div class="course-item" style="margin: 8px 0; padding: 12px; border-left: 2px solid #5b7ea8; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; font-weight: 600; font-size: 12px;">2.5 从 0 开始设计一个第三方跨链桥产品</div>
+                        <div class="course-content" style="font-size: 10px !important; line-height: 1.4; text-align: left;">
+                            流动性提供者进行质押获取收益，任意链到任意链的跨转，去中心化 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">relayer</span> 网络的设计，支持跨链兑换，链上 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">KYC</span> 进行合规身份验证
+                        </div>
+                    </div>
+                    
+                    <div class="course-item" style="margin: 8px 0; padding: 12px; border-left: 2px solid #00A86B; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 8px; font-weight: 600; font-size: 12px;">2.6 从 0 设计开发一款 L2->L1 的跨链质押产品</div>
+                        <div class="course-content" style="font-size: 10px !important; line-height: 1.4; text-align: left;">
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Layer2</span> 上质押业务逻辑，资产跨链业务逻辑，跨链资产质押给信标链业务逻辑，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">LP Token</span> 再质押给到重新质押协议的业务逻辑
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="highlight-box" style="background: #fafcff; border: 0.5px solid rgba(91, 126, 168, 0.1); margin-bottom: 1.5cm; margin-top: 15px; padding: 15px;">
+            <p class="intro-text" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 12px; line-height: 1.5; margin: 0;">产品投研课程：通过产品形态分析与六个完整的产品设计项目，学员将全面掌握 Web3 产品分析方法论和设计能力，从产品底层逻辑理解到实战项目开发，具备独立进行 Web3 项目评估和产品设计的能力。</p>
+        </div>
+        
+    </div>
+
+    <!-- 投研分析课程大纲 -->
+    <div class="slide" style="background: linear-gradient(135deg, #fafcff 0%, #fcfaff 50%, #fffafc 100%);">
+        <div class="slide-header">
+            <h1 style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">产品投研课程大纲</h1>
+        </div>
+        
+        <div class="course-section" style="margin-top: 2px;">
+            <div class="course-title" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">3. 投研分析的实施过程解析</div>
+            
+            <div class="ab-layout">
+                <div class="ab-column">
+                    <div class="course-item" style="border-left: 2px solid #5b7ea8; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">3.1 明确研究范围与目标</div>
+                        <div class="course-content">
+                            确定投研的方向（公链、<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">DeFi、NFT、GameFi 、PayFI</span> 和 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">RWA</span> 等），明确研究深度和预期成果（投资决策、技术评估、合作可行性等）
+                        </div>
+                    </div>
+                    
+                    <div class="course-item" style="border-left: 2px solid #00A86B; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">3.2 项目筛选原则与信息收集渠道</div>
+                        <div class="course-content">
+                            建立筛选标准：市值、交易量、技术门槛、团队背景等，信息来源：项目官网、白皮书、社交媒体、链上数据、第三方研究报告等
+                        </div>
+                    </div>
+                    
+                    <div class="course-item" style="border-left: 2px solid #5b7ea8; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">3.3 项目基础信息与团队背景调研</div>
+                        <div class="course-content">
+                            主要成员及顾问团的履历与声誉，项目发展历程、融资情况、资方背景
+                        </div>
+                    </div>
+                    
+                    <div class="course-item" style="border-left: 2px solid #00A86B; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">3.4 技术与产品可行性评估</div>
+                        <div class="course-content">
+                            技术架构与核心创新点，产品形态、可用性以及后续扩展潜力
+                        </div>
+                    </div>
+                    
+                    <div class="course-item" style="border-left: 2px solid #5b7ea8; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">3.5 代币经济模型（Tokenomics）研究</div>
+                        <div class="course-content">
+                            代币分配与释放机制，代币功能、激励机制与价值捕获逻辑
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ab-column">
+                    <div class="course-item" style="border-left: 2px solid #00A86B; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">3.6 生态与社区分析</div>
+                        <div class="course-content">
+                            社区规模与活跃度（开发者、用户、媒体口碑），生态合作伙伴与外部资源整合情况
+                        </div>
+                    </div>
+                    
+                    <div class="course-item" style="border-left: 2px solid #5b7ea8; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">3.7 研究成果输出与评估</div>
+                        <div class="course-content">
+                            形成投研报告或内部评审材料，综合技术、市场、风险多维度得出初步结论
+                        </div>
+                    </div>
+                    
+                    <div class="course-item" style="border-left: 2px solid #00A86B; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">3.8 持续跟踪与动态调整</div>
+                        <div class="course-content">
+                            定期复盘项目进展与市场反馈，根据新的信息或风险因素及时修正评估
+                        </div>
+                    </div>
+                    
+                    <div class="course-item" style="border-left: 2px solid #5b7ea8; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">3.9 深入探讨与策略优化</div>
+                        <div class="course-content">
+                            组织内部/外部讨论会，吸收多方观点，不断完善投研方法论，为下一阶段提供指导
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="course-section">
+            <div class="course-title" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">4. 项目投研常用工具</div>
+            
+            <div class="ab-layout">
+                <div class="ab-column">
+                    <div class="course-item" style="border-left: 2px solid #5b7ea8; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">4.1 基础信息与行情数据工具</div>
+                        <div class="course-content">
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">CoinMarketCap，DeBank，CoinGecko，TradingView，DeFiLlama，CoinDesk / The Block / CryptoPotato</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-item" style="border-left: 2px solid #00A86B; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">4.2 链上数据与分析工具</div>
+                        <div class="course-content">
+                            简单的 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">SQL</span> 语法学习与使用，可视化报表工具学习与使用，学会使用区块链浏览器，如 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Etherscan / BscScan / PolygonScan / TronScan</span> 等，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Dune</span> 学习与使用，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Nansen</span> 学习与使用，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Glassnode</span> 学习与使用，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Messari</span> 学习与使用，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Footprint Analytics</span> 学习与使用
+                        </div>
+                    </div>
+                    
+                    <div class="course-item" style="border-left: 2px solid #5b7ea8; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">4.3 项目代码与安全分析</div>
+                        <div class="course-content">
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">GitHub / GitLab</span> 查看项目的源代码、<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Commit</span> 频率、贡献者数量、代码开源程度，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Smart Contract Audits</span>、审计报告查询，了解项目合约安全性和漏洞情况，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Code4rena、Immunefi、Bug Bounty</span> 平台，公开的合约审计和漏洞赏金平台，评估项目安全
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="ab-column">
+                    <div class="course-item" style="border-left: 2px solid #00A86B; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">4.4 社区与社交媒体分析</div>
+                        <div class="course-content">
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Twitter / Telegram / Discord / Reddit，Social Blade / Twitter Audit，GitHub Community / Issues</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-item" style="border-left: 2px solid #5b7ea8; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">4.5 投资与资金动向</div>
+                        <div class="course-content">
+                            <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">ICO Drops / CoinList / DAO Maker</span> 等募资平台，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Crunchbase / LinkedIn，Whale Alert / WhaleStats</span>
+                        </div>
+                    </div>
+                    
+                    <div class="course-item" style="border-left: 2px solid #00A86B; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">4.6 研究报告与专家观点</div>
+                        <div class="course-content">
+                            研究机构报告，<span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Podcasts / YouTube</span> 专家频道，社区 <span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">AMA（Ask Me Anything）</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="course-section">
+            <div class="course-title" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">5. 实际项目投研实战</div>
+            
+            <div class="ab-layout">
+                <div class="ab-column">
+                    <div class="course-item" style="border-left: 2px solid #5b7ea8; background: #fafcff;">
+                        <div class="course-subtitle" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">实战项目选择与分析</div>
+                        <div class="course-content">
+                            选取市场上以下赛道的最热项目进行一二级市场投研分析实战，输出最终的投研报告：<strong style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">公链赛道，Layer2 赛道，DA 赛道，钱包赛道，Defi 赛道，SocialFi 赛道，GameFi 赛道，RWA 赛道，PayFi 赛道，DeSci 赛道，AI 赛道</strong>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+        
+        <div class="highlight-box" style="background: #fafcff; border: 0.5px solid rgba(91, 126, 168, 0.1);">
+            <p class="intro-text" style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">课程结语：通过产品投研课程的系统学习，学员将全面掌握 Web3 产品分析方法论，从产品底层逻辑理解到投研分析实战，具备独立进行 Web3 项目评估和投资决策的能力。</p>
+        </div>
+    </div>
+
+    <!-- 就业指导页 -->
+    <div class="page" style="width: 210mm; height: 297mm; margin: 0 auto; background: white; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; position: relative; page-break-after: always;">
+
+        <div class="content-area" style="padding: 20px; margin-top: 15px;">
+            <div class="section-title" style="text-align: center; margin-bottom: 18px;">
+                <h1 style="font-size: 26px; font-weight: 800; background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 0; letter-spacing: 2px;">就业指导 & 导师团队</h1>
+            </div>
+
+            <!-- 就业指导内容 -->
+            <div style="background: #fafcff; border-radius: 10px; padding: 18px; box-shadow: 0 3px 12px rgba(0,0,0,0.03); border: 0.5px solid rgba(0, 0, 0, 0.05); margin-bottom: 15px;">
+                <h3 style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 16px; font-weight: 700; margin: 0 0 12px 0; text-align: center;">就业服务体系</h3>
+                <div style="display: flex; flex-wrap: wrap; gap: 6px; font-size: 13px; line-height: 1.4; color: #333;">
+                    <div style="flex: 1; min-width: 180px; padding: 6px 10px; background: rgba(91, 126, 168, 0.05); border-radius: 6px;">
+                        <span style="font-weight: 600; color: #5b7ea8;">行业就业形势分析</span>
+                    </div>
+                    <div style="flex: 1; min-width: 180px; padding: 6px 10px; background: rgba(0, 168, 107, 0.05); border-radius: 6px;">
+                        <span style="font-weight: 600; color: #00A86B;">针对性简历编写指导</span>
+                    </div>
+                    <div style="flex: 1; min-width: 180px; padding: 6px 10px; background: rgba(91, 126, 168, 0.05); border-radius: 6px;">
+                        <span style="font-weight: 600; color: #5b7ea8;">知名公司工作推荐</span>
+                    </div>
+                    <div style="flex: 1; min-width: 180px; padding: 6px 10px; background: rgba(0, 168, 107, 0.05); border-radius: 6px;">
+                        <span style="font-weight: 600; color: #00A86B;">就业前指导</span>
+                    </div>
+                    <div style="flex: 1; min-width: 180px; padding: 6px 10px; background: rgba(91, 126, 168, 0.05); border-radius: 6px;">
+                        <span style="font-weight: 600; color: #5b7ea8;">就业后协助服务</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 一线导师团队介绍 -->
+            <div style="background: #fafcff; border-radius: 10px; padding: 18px; box-shadow: 0 3px 12px rgba(0,0,0,0.03); border: 0.5px solid rgba(0, 0, 0, 0.05); margin-bottom: 15px;">
+                <h2 style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 20px; font-weight: 800; margin: 0 0 18px 0; text-align: center; letter-spacing: 1px;">一线导师介绍</h2>
+
+                <!-- 导师介绍布局 -->
+                <div style="display: flex; gap: 20px; align-items: flex-start;">
+                    <!-- 导师头像和基本信息 -->
+                    <div style="flex: 0 0 150px; text-align: center;">
+                        <!-- 导师头像 -->
+                        <div style="width: 100px; height: 100px; margin: 0 auto 12px auto; border-radius: 50%; overflow: hidden; border: 3px solid rgba(91, 126, 168, 0.1); background: #f0f0f0;">
+                            <img src="assets/images/wechat-img20.jpg" alt="导师头像" style="width: 100%; height: 100%; object-fit: cover; object-position: center;">
+                        </div>
+
+                        <!-- 导师姓名框 -->
+                        <div style="background: #fafcff; border: 1px solid rgba(91, 126, 168, 0.2); border-radius: 8px; padding: 6px 12px; margin: 0 auto 8px auto; width: fit-content; box-shadow: 0 2px 6px rgba(0,0,0,0.05);">
+                            <div style="font-size: 16px; font-weight: 700; background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">Seek</div>
+                        </div>
+                        <div style="font-size: 13px; color: #666; margin-bottom: 12px;">Web3 全栈专家</div>
+
+                        <!-- 导师标签 -->
+                        <div style="display: flex; flex-direction: column; gap: 4px; text-align: center;">
+                            <div style="font-size: 11px; color: #5b7ea8; font-weight: 600;">10年+开发经验</div>
+                            <div style="font-size: 11px; color: #00A86B; font-weight: 600;">大厂背景</div>
+                            <div style="font-size: 11px; color: #5b7ea8; font-weight: 600;">项目实战导师</div>
+                            <div style="font-size: 13px; color: #333; font-weight: 700; margin-top: 4px;">资深区块链技术导师</div>
+                        </div>
+                    </div>
+
+                    <!-- 导师详细介绍 -->
+                    <div style="flex: 1;">
+                        <div style="background: rgba(91, 126, 168, 0.03); border-radius: 8px; padding: 18px; border: 1px solid rgba(91, 126, 168, 0.1);">
+                            <!-- 身份介绍 -->
+                            <div style="text-align: left; margin-bottom: 15px; padding-bottom: 12px; border-bottom: 1px solid rgba(91, 126, 168, 0.1);">
+                                <div style="font-size: 16px; font-weight: 700; background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin-bottom: 4px;">DappLink 创始人</div>
+                                <div style="font-size: 14px; color: #555; margin-bottom: 6px;">The Web3社区发起人 • 资深区块链技术专家</div>
+
+                                <!-- 书籍作品 -->
+                                <div style="background: rgba(0, 168, 107, 0.08); border-radius: 6px; padding: 8px; margin-top: 8px;">
+                                    <div style="font-size: 12px; color: #00A86B; font-weight: 600; margin-bottom: 4px; text-align: left; font-size: 13px !important;">著作书籍</div>
+                                    <div style="font-size: 10px; line-height: 1.3; color: #555; text-align: left; font-size: 13px !important;">
+                                        <div style="margin-bottom: 2px;"><strong>产品篇</strong>：《区块链产品经理实用指南》</div>
+                                        <div style="margin-bottom: 2px;"><strong>技术基础篇</strong>：《区块链基础与基本原理》</div>
+                                        <div style="margin-bottom: 2px;"><strong>钱包篇</strong>：《区块链钱包应用实战》</div>
+                                        <div style="margin-bottom: 2px;"><strong>链上开发篇</strong>：《智能合约应用开发实战》</div>
+                                        <div><strong>公链篇</strong>：《公链底层原理与代码解析》</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- 工作经历 -->
+                            <div style="margin-bottom: 15px;">
+                                <h4 style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 13px; font-weight: 700; margin: 0 0 8px 0;">核心经历</h4>
+                                <div style="font-size: 11px; line-height: 1.4; color: #555;">
+                                    <strong style="color: #5b7ea8;">前 Mantle 技术架构师 • Bybit 核心开发者</strong><br>
+                                    曾就职于 Mantle、Bybit、昆仑万维、HBTC、币信、ChainUp、云控蜂核、神州数字及中信银行等知名企业<br><br>
+
+                                    <strong style="color: #00A86B;">创业历程：</strong><br>
+                                    • 2018年创立木姜子科技（后改名椭圆曲线科技）<br>
+                                    • 2024年1月获得首轮投资<br>
+                                    • 2024年2月全职创业，创立 DappLink 品牌及 The Web3 社区
+                                </div>
+                            </div>
+
+                            <!-- 合作项目 -->
+                            <div style="margin-bottom: 15px;">
+                                <h4 style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 13px; font-weight: 700; margin: 0 0 8px 0;">战略合作项目</h4>
+                                <div style="font-size: 11px; line-height: 1.4; color: #555;">
+                                    <strong style="color: #5b7ea8;">Manta Network</strong>：基于 Babylon 和 Symbiotic 双质押模型的验证网络<br>
+                                    <strong style="color: #00A86B;">Parapack</strong>：知名 Web3 钱包+泛娱乐平台<br>
+                                    <strong style="color: #5b7ea8;">FishCake</strong>：钱包+EventFi 活动挖矿平台<br>
+                                    <strong style="color: #00A86B;">DataMining</strong>：区块链世界的"天眼查"，AI链上数据分析<br>
+                                    <strong style="color: #5b7ea8;">RootHash</strong>：钱包+交易+量化+Web3 游戏一体化平台
+                                </div>
+                            </div>
+
+                            <!-- 社区定位 -->
+                            <div>
+                                <div style="background: rgba(0, 168, 107, 0.06); border-radius: 6px; padding: 10px; text-align: center;">
+                                    <div style="font-size: 12px; color: #00A86B; font-weight: 600;">The Web3 社区专注</div>
+                                    <div style="font-size: 11px; color: #555; margin-top: 2px;">Web3产研培训 • 项目孵化 • 项目投资 • 私募量化</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- 学习方式与周期 -->
+            <div style="display: flex; gap: 15px;">
+                <!-- 学习方式 -->
+                <div style="flex: 1; background: #fafcff; border-radius: 10px; padding: 18px; box-shadow: 0 3px 12px rgba(0,0,0,0.03); border: 0.5px solid rgba(0, 0, 0, 0.05);">
+                    <h3 style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 16px; font-weight: 700; margin: 0 0 10px 0; text-align: center;">学习方式</h3>
+                    <div style="font-size: 14px; line-height: 1.5; color: #333; text-align: center; font-weight: 600;">
+                        线下（深圳/天津) + 全程线上<br>
+                        <span style="font-size: 12px; color: #666; font-weight: 400;">小班制教学，1对1指导</span>
+                    </div>
+                </div>
+
+                <!-- 学习周期 -->
+                <div style="flex: 1; background: #fafcff; border-radius: 10px; padding: 18px; box-shadow: 0 3px 12px rgba(0,0,0,0.03); border: 0.5px solid rgba(0, 0, 0, 0.05);">
+                    <h3 style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 16px; font-weight: 700; margin: 0 0 10px 0; text-align: center;">学习周期</h3>
+                    <div style="font-size: 14px; line-height: 1.5; color: #333; text-align: center; font-weight: 600;">
+                        5—6个月<br>
+                        <span style="font-size: 12px; color: #666; font-weight: 400;">含项目实战 + 就业指导</span>
+                    </div>
+                </div>
+
+                <!-- 就业保障 -->
+                <div style="flex: 1; background: #fafcff; border-radius: 10px; padding: 18px; box-shadow: 0 3px 12px rgba(0,0,0,0.03); border: 0.5px solid rgba(0, 0, 0, 0.05);">
+                    <h3 style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; font-size: 16px; font-weight: 700; margin: 0 0 10px 0; text-align: center;">就业保障</h3>
+                    <div style="font-size: 14px; line-height: 1.5; color: #333; text-align: center; font-weight: 600;">
+                        推荐就业<br>
+                        <span style="font-size: 12px; color: #666; font-weight: 400;">合作企业内推机会</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 教学环境页 -->
+    <div class="page" style="width: 210mm; height: 297mm; margin: 0 auto; background: white; box-shadow: 0 0 10px rgba(0,0,0,0.1); display: flex; flex-direction: column; position: relative; page-break-after: always;">
+
+        <div class="content-area" style="padding: 20px 60px; margin-top: 10px;">
+            <!-- 页面标题 -->
+            <div class="section-title" style="text-align: center; margin-bottom: 20px;">
+                <h1 style="font-size: 28px; font-weight: 800; background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 0; letter-spacing: 2px;">教学环境</h1>
+            </div>
+
+            <!-- 天津校区 -->
+            <div style="margin-bottom: 25px;">
+                <div style="text-align: center; margin-bottom: 15px;">
+                    <h2 style="font-size: 20px; font-weight: 700; background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 0; letter-spacing: 1px;">天津校区</h2>
+                    <div style="width: 60px; height: 2px; background: linear-gradient(90deg, #5b7ea8, #00A86B); margin: 6px auto; border-radius: 2px;"></div>
+                </div>
+
+                <!-- 天津校区照片模块 -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px; margin-bottom: 15px;">
+                    <!-- 照片位置1 -->
+                    <div style="background: #f8f9fa; border: 2px solid rgba(91, 126, 168, 0.3); border-radius: 10px; overflow: hidden; box-shadow: 0 3px 8px rgba(0,0,0,0.03); aspect-ratio: 3/1.8;">
+                        <img src="assets/images/wechat-img81.jpg" alt="天津校区照琇1" style="width: 100%; height: 100%; object-fit: contain; object-position: center;">
+                    </div>
+
+                    <!-- 照片位置2 -->
+                    <div style="background: #f8f9fa; border: 2px solid rgba(0, 168, 107, 0.3); border-radius: 10px; overflow: hidden; box-shadow: 0 3px 8px rgba(0,0,0,0.03); aspect-ratio: 3/1.8;">
+                        <img src="assets/images/wechat-img82.jpg" alt="天津校区照琇2" style="width: 100%; height: 100%; object-fit: contain; object-position: center;">
+                    </div>
+
+                    <!-- 照片位置3 -->
+                    <div style="background: #f8f9fa; border: 2px solid rgba(91, 126, 168, 0.3); border-radius: 10px; overflow: hidden; box-shadow: 0 3px 8px rgba(0,0,0,0.03); aspect-ratio: 3/1.8;">
+                        <img src="assets/images/wechat-img80.jpg" alt="天津校区照琇3" style="width: 100%; height: 100%; object-fit: contain; object-position: center;">
+                    </div>
+
+                    <!-- 照片位置4 -->
+                    <div style="background: #f8f9fa; border: 2px solid rgba(0, 168, 107, 0.3); border-radius: 10px; overflow: hidden; box-shadow: 0 3px 8px rgba(0,0,0,0.03); aspect-ratio: 3/1.8;">
+                        <img src="assets/images/wechat-img79.jpg" alt="天津校区照琇4" style="width: 100%; height: 100%; object-fit: contain; object-position: center;">
+                    </div>
+                </div>
+            </div>
+
+            <!-- 深圳校区 -->
+            <div>
+                <div style="text-align: center; margin-bottom: 15px;">
+                    <h2 style="font-size: 20px; font-weight: 700; background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; margin: 0; letter-spacing: 1px;">深圳校区</h2>
+                    <div style="width: 60px; height: 2px; background: linear-gradient(90deg, #5b7ea8, #00A86B); margin: 6px auto; border-radius: 2px;"></div>
+                </div>
+
+                <!-- 深圳校区照片模块 -->
+                <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 25px;">
+                    <!-- 照片位置1 -->
+                    <div style="background: #f8f9fa; border: 2px solid rgba(0, 168, 107, 0.3); border-radius: 10px; overflow: hidden; box-shadow: 0 3px 8px rgba(0,0,0,0.03); aspect-ratio: 3/1.8;">
+                        <img src="assets/images/5db6e745f77aee565ed044bd1f6aab.jpg" alt="智能教室" style="width: 100%; height: 100%; object-fit: contain; object-position: center;">
+                    </div>
+
+                    <!-- 照片位置2 -->
+                    <div style="background: #f8f9fa; border: 2px solid rgba(91, 126, 168, 0.3); border-radius: 10px; overflow: hidden; box-shadow: 0 3px 8px rgba(0,0,0,0.03); aspect-ratio: 3/1.8;">
+                        <img src="assets/images/029eb75d1fa4479f590d142cddd307.jpg" alt="项目工作室" style="width: 100%; height: 100%; object-fit: contain; object-position: center;">
+                    </div>
+
+                    <!-- 照片位置3 -->
+                    <div style="background: #f8f9fa; border: 2px solid rgba(0, 168, 107, 0.3); border-radius: 10px; overflow: hidden; box-shadow: 0 3px 8px rgba(0,0,0,0.03); aspect-ratio: 3/1.8;">
+                        <img src="assets/images/9396db1ac1cf4fda16b37a8959447b.jpg" alt="实验室" style="width: 100%; height: 100%; object-fit: contain; object-position: center;">
+                    </div>
+
+                    <!-- 照片位置4 -->
+                    <div style="background: #f8f9fa; border: 2px solid rgba(91, 126, 168, 0.3); border-radius: 10px; overflow: hidden; box-shadow: 0 3px 8px rgba(0,0,0,0.03); aspect-ratio: 3/1.8;">
+                        <img src="assets/images/bb905041d8e75dbb085d143ee2e320.jpg" alt="咖啡交流区" style="width: 100%; height: 100%; object-fit: contain; object-position: center;">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 封底页 -->
+    <div class="slide" style="background: linear-gradient(135deg, #f6faff 0%, #fafcff 50%, #fdfdff 100%); color: #333; display: flex; flex-direction: column; justify-content: flex-start; align-items: center; text-align: center; position: relative; overflow: hidden; padding: 30px 20px;">
+        <!-- 简洁背景装饰 -->
+        <div style="position: absolute; top: 0; left: 0; right: 0; bottom: 0; opacity: 0.08;">
+            <!-- 右上大圆 -->
+            <div style="position: absolute; top: -100px; right: -100px; width: 280px; height: 280px; border-radius: 50%; background: radial-gradient(circle, rgba(0,153,255,0.08), transparent);"></div>
+            <!-- 左下大圆 -->
+            <div style="position: absolute; bottom: -120px; left: -120px; width: 350px; height: 350px; border-radius: 50%; background: radial-gradient(circle, rgba(0,168,107,0.06), transparent);"></div>
+        </div>
+        
+        <div style="position: relative; z-index: 2; width: 100%; max-width: 750px;">
+            
+            <!-- 大标题 -->
+            <div style="text-align: center; margin-bottom: 25px;">
+                <h1 style="font-size: 24px; font-weight: 700; margin: 0 0 12px 0; background: linear-gradient(135deg, #00A86B, #0099FF); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text; letter-spacing: 1px;">
+                    来自 The Web3 社区同学们的祝福
+                </h1>
+                <div style="width: 100px; height: 3px; background: linear-gradient(90deg, #00A86B, #0099FF); margin: 0 auto; border-radius: 2px;"></div>
+            </div>
+            
+            <!-- 祝福语容器 - 全部左对齐排版 -->
+            <div style="background: #fafcff; border-radius: 14px; padding: 25px; box-shadow: 0 6px 24px rgba(0,0,0,0.03); border: 0.5px solid rgba(0, 0, 0, 0.05); margin-bottom: 25px;">
+                <div style="display: flex; flex-direction: column; gap: 8px; font-size: 11px; line-height: 1.4; color: #444; text-align: left; font-size: 13px !important;">
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">1</span>. 祝机构越来越火，像牛市一样一路拉升，不怕回调！</div>
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">2</span>. 愿你们的课程没有"Gas费"，学员都能"低手续费上车"。</div>
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">3</span>. 区块链教育像挖矿，愿你们的矿池永不枯竭，人才无限产出！</div>
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">4</span>. 祝机构成为"教育的Layer2"，让学习更快、更便宜、更顺畅！</div>
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">5</span>. 愿你们的课堂像链上共识，人人都能确认收获，无法篡改！</div>
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">6</span>. 学员们像NFT一样，独一无二，却都价值非凡。</div>
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">7</span>. 愿你们的知识像空投一样，不请自来，人人有份！</div>
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">8</span>. 祝课程像"DeFi收益"一样，复利滚动，越学越香！</div>
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">9</span>. 愿 The Web3 的课堂像空投一样，惊喜不断，人人有份！</div>
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">10</span>. 祝 The Web3 像比特币一样，越挖掘越有价值，越久越稀缺。</div>
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">11</span>. 愿 The Web3 的学员们都能成为"Web3 独角兽"，独一无二且价值无限！</div>
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">12</span>. 祝 The Web3 培训中心课程像区块一样，日日新增，从不掉链子！</div>
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">13</span>. 愿 The Web3 永远没有"卡顿"，学习体验顺滑如丝！</div>
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">14</span>. 祝愿 The Web3 区块链培训中心 成为行业的核心节点，链接知识与未来。</div>
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">15</span>. 愿 The Web3 坚守初心，培养更多 Web3 时代的建设者与领航者。</div>
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">16</span>. 愿 The Web3 的每一位学员，都能像新区块一样，承载价值，闪耀前行。</div>
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">17</span>. 祝 The Web3 越办越强，像牛市行情一样节节高升！</div>
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">18</span>. 愿 The Web3 成为教育界的"Layer2"，加速人才成长，扩容区块链未来。</div>
+                    <div style="padding: 4px 0;"><span style="background: linear-gradient(135deg, #5b7ea8, #00A86B); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">19</span>. 祝你们培养的学员像共识节点一样，分布全球，却心往一处。</div>
+                </div>
+            </div>
+            
+            <!-- 二维码区域 - 居中对齐 -->
+            <div style="display: flex; justify-content: center; align-items: flex-start; gap: 60px; width: 100%;">
+                <!-- 公众号二维码 -->
+                <div style="text-align: center;">
+                    <div style="width: 120px; height: 120px; border: 2px solid rgba(0, 168, 107, 0.2); border-radius: 10px; margin: 0 auto 12px auto; overflow: hidden;">
+                        <img src="assets/images/wechat-official.jpg" alt="公众号二维码" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <p style="margin: 0; font-size: 11px; color: #666; font-weight: 600; text-align: center;">公众号</p>
+                </div>
+                
+                <!-- 官网二维码 -->
+                <div style="text-align: center;">
+                    <div style="width: 120px; height: 120px; border: 2px solid rgba(0, 153, 255, 0.2); border-radius: 10px; margin: 0 auto 12px auto; overflow: hidden;">
+                        <img src="assets/images/official-website.png" alt="官网二维码" style="width: 100%; height: 100%; object-fit: cover;">
+                    </div>
+                    <p style="margin: 0; font-size: 11px; color: #666; font-weight: 600; text-align: center;">官网</p>
+                </div>
+            </div>
+            
+        </div>
+        
+        <!-- LOGO - 右下角 -->
+        <div style="position: absolute; bottom: 40px; right: 40px; z-index: 3;">
+            <img src="assets/images/logo-dark.png" alt="The Web3 Logo" style="height: 30px; opacity: 0.8;">
+        </div>
+        
+    </div>
+
+</body>
+</html>
