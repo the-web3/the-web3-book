@@ -345,6 +345,47 @@
             justify-content: center;
         }
 
+        #blockchain-syllabus .contract-wallet-page {
+            height: 297mm;
+            min-height: 297mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        #blockchain-syllabus .exchange-stage-page {
+            height: 297mm;
+            min-height: 297mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        #blockchain-syllabus .exchange-stage-page > .slide-header {
+            margin-bottom: 2mm;
+        }
+
+        #blockchain-syllabus .exchange-stage-page .course-section {
+            margin: 2px 0;
+            padding: 5px 6px;
+        }
+
+        #blockchain-syllabus .exchange-stage-page .course-title {
+            margin-bottom: 4px;
+            padding-bottom: 3px;
+        }
+
+        #blockchain-syllabus .exchange-stage-page .syllabus-list > li {
+            margin-bottom: 3px;
+            padding: 4px 7px 4px 10px;
+            line-height: 1.2;
+        }
+
+        #blockchain-syllabus .exchange-stage-page .syllabus-list ul li {
+            margin: 0;
+            line-height: 1.18;
+        }
+
         #blockchain-syllabus .chain-frontend-page .frontend-stage {
             margin-top: 28px;
         }
@@ -436,6 +477,90 @@
             margin: 1px 0;
             font-size: 9.8px;
             line-height: 1.18;
+        }
+
+        #product-syllabus .product-foundation-page,
+        #product-syllabus .product-advanced-page {
+            height: 297mm;
+            min-height: 297mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        #product-syllabus .product-foundation-page > .slide-header,
+        #product-syllabus .product-advanced-page > .slide-header {
+            margin-bottom: 2mm;
+        }
+
+        #product-syllabus .product-foundation-page .course-section,
+        #product-syllabus .product-advanced-page .course-section {
+            margin: 2px 0;
+            padding: 4px 5px;
+        }
+
+        #product-syllabus .product-foundation-page .course-title,
+        #product-syllabus .product-advanced-page .course-title {
+            margin-bottom: 3px;
+            padding-bottom: 3px;
+            font-size: 15px;
+        }
+
+        #product-syllabus .product-foundation-page .syllabus-list > li,
+        #product-syllabus .product-advanced-page .syllabus-list > li {
+            margin-bottom: 2px;
+            padding: 3px 6px 3px 9px;
+            font-size: 9.3px;
+            line-height: 1.13;
+        }
+
+        #product-syllabus .product-foundation-page .syllabus-list ul,
+        #product-syllabus .product-advanced-page .syllabus-list ul {
+            margin-top: 1px;
+            padding-left: 8px;
+        }
+
+        #product-syllabus .product-foundation-page .syllabus-list ul li,
+        #product-syllabus .product-advanced-page .syllabus-list ul li {
+            margin: 0;
+            font-size: 8.1px;
+            line-height: 1.1;
+        }
+
+        #product-syllabus .product-advanced-page > .slide-header {
+            margin-bottom: 1mm;
+        }
+
+        #product-syllabus .product-advanced-page .course-section {
+            margin: 1px 0;
+            padding: 3px 4px;
+        }
+
+        #product-syllabus .product-advanced-page .course-title {
+            margin-bottom: 2px;
+            padding-bottom: 2px;
+            line-height: 1.08;
+        }
+
+        #product-syllabus .product-advanced-page .syllabus-list {
+            column-gap: 5px;
+        }
+
+        #product-syllabus .product-advanced-page .syllabus-list > li {
+            margin-bottom: 1px;
+            padding: 2px 5px 2px 8px;
+            font-size: 9px;
+            line-height: 1.08;
+        }
+
+        #product-syllabus .product-advanced-page .syllabus-list ul {
+            margin-top: 0;
+            padding-left: 7px;
+        }
+
+        #product-syllabus .product-advanced-page .syllabus-list ul li {
+            font-size: 7.9px;
+            line-height: 1.06;
         }
 
         .unified-compact-page {
@@ -1673,6 +1798,8 @@
                 const slide = document.createElement('div');
                 slide.className = 'slide syllabus-slide';
                 if (stageIndex === 0) slide.classList.add('foundation-go-page');
+                if (stageIndex === 2) slide.classList.add('contract-wallet-page');
+                if (stageIndex === 4) slide.classList.add('exchange-stage-page');
                 if (stageIndex === 5) slide.classList.add('chain-frontend-page');
                 slide.innerHTML = '<div class="slide-header"><h1>区块链技术开发课程大纲</h1></div><div class="course-section"><div class="course-title"></div></div>';
                 if (stageIndex === 0 || stageIndex === 2) slide.querySelector('.course-section').classList.add('masonry-stage');
@@ -1881,6 +2008,8 @@
                 }
                 const slide = document.createElement('div');
                 slide.className = 'slide syllabus-slide product-combined-page';
+                if (stageIndex === 0) slide.classList.add('product-foundation-page');
+                if (stageIndex === 3) slide.classList.add('product-advanced-page');
                 slide.style.background = 'linear-gradient(135deg, #fafcff 0%, #fcfaff 50%, #fffafc 100%)';
                 slide.innerHTML = '<div class="slide-header"><h1>产品投研课程大纲</h1></div><div class="course-section"><div class="course-title"></div></div>';
                 slide.querySelector('.course-title').textContent = title;
