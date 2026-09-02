@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>The Web3 A4 PPT 演示文稿</title>
+    <title>The Web3 课程宣传手册</title>
     <style>
         @page {
             size: A4;
@@ -349,6 +349,95 @@
             margin-top: 28px;
         }
 
+        #blockchain-syllabus .foundation-go-page .course-section,
+        #product-syllabus .product-combined-page .course-section {
+            margin: 2px 0;
+            padding: 4px;
+        }
+
+        #blockchain-syllabus .foundation-go-page .course-title,
+        #product-syllabus .product-combined-page .course-title {
+            margin-bottom: 3px;
+            padding-bottom: 3px;
+            font-size: 15px;
+            line-height: 1.15;
+        }
+
+        #blockchain-syllabus .foundation-go-page .syllabus-list > li,
+        #product-syllabus .product-combined-page .syllabus-list > li {
+            margin-bottom: 3px;
+            padding: 3px 5px 3px 8px;
+            font-size: 9.5px;
+            line-height: 1.15;
+        }
+
+        #blockchain-syllabus .foundation-go-page .syllabus-list ul li,
+        #product-syllabus .product-combined-page .syllabus-list ul li {
+            margin: 0;
+            font-size: 8.3px;
+            line-height: 1.12;
+        }
+
+        /* 基础知识 + Go：两阶段在同一页舒展铺开，并让整组内容垂直居中 */
+        #blockchain-syllabus .foundation-go-page {
+            height: 297mm;
+            min-height: 297mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+
+        #blockchain-syllabus .foundation-go-page > .slide-header {
+            flex: 0 0 auto;
+            margin-bottom: 4mm;
+        }
+
+        #blockchain-syllabus .foundation-go-page > .slide-header h1 {
+            font-size: 26px;
+        }
+
+        #blockchain-syllabus .foundation-go-page .course-section {
+            width: 100%;
+            margin: 5px 0;
+            padding: 7px 8px;
+        }
+
+        #blockchain-syllabus .foundation-go-page .course-title {
+            margin-bottom: 6px;
+            padding-bottom: 5px;
+            font-size: 20px;
+        }
+
+        #blockchain-syllabus .foundation-go-page .syllabus-list {
+            column-gap: 8px;
+        }
+
+        #blockchain-syllabus .foundation-go-page .syllabus-list > li {
+            margin-bottom: 4px;
+            padding: 5px 8px 5px 11px;
+            font-size: 11.5px;
+            line-height: 1.2;
+        }
+
+        #blockchain-syllabus .foundation-go-page .syllabus-list > li:nth-child(4n + 2),
+        #blockchain-syllabus .foundation-go-page .syllabus-list > li:nth-child(4n + 3),
+        #blockchain-syllabus .foundation-go-page .syllabus-list > li:nth-child(4n) {
+            width: 100%;
+            margin-left: 0;
+            margin-right: 0;
+        }
+
+        #blockchain-syllabus .foundation-go-page .syllabus-list ul {
+            margin-top: 2px;
+            padding-left: 9px;
+        }
+
+        #blockchain-syllabus .foundation-go-page .syllabus-list ul li {
+            margin: 1px 0;
+            font-size: 9.8px;
+            line-height: 1.18;
+        }
+
         .unified-compact-page {
             background: linear-gradient(135deg, #fdfdff 0%, #fafcff 50%, #f6faff 100%) !important;
         }
@@ -404,7 +493,7 @@
             padding: 7px;
         }
 
-        @media (max-width: 800px) {
+        @media screen and (max-width: 800px) {
             .slide {
                 width: 100%;
                 height: auto;
@@ -624,13 +713,39 @@
         }
 
         @media print {
-            body {
-                background: white;
+            @page {
+                size: A4;
+                margin: 0;
             }
 
-            .slide {
+            html,
+            body {
+                background: white;
+                width: 210mm;
+                margin: 0 !important;
+                padding: 0 !important;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+
+            .slide,
+            .page {
+                width: 210mm !important;
+                height: 297mm !important;
+                min-height: 297mm !important;
+                max-height: 297mm !important;
+                margin: 0 !important;
                 box-shadow: none;
-                margin: 0;
+                overflow: hidden !important;
+                break-before: auto;
+                break-after: page;
+                page-break-before: auto;
+                page-break-after: always;
+            }
+
+            #blockchain-syllabus,
+            #product-syllabus {
+                display: contents;
             }
 
             body > .slide:not(:first-of-type):not(:last-of-type),
@@ -639,6 +754,11 @@
                 box-shadow: none;
                 break-after: page;
                 page-break-after: always;
+            }
+
+            body > .slide:last-of-type {
+                break-after: auto;
+                page-break-after: auto;
             }
 
             .syllabus-list > li,
@@ -1552,6 +1672,7 @@
                 }
                 const slide = document.createElement('div');
                 slide.className = 'slide syllabus-slide';
+                if (stageIndex === 0) slide.classList.add('foundation-go-page');
                 if (stageIndex === 5) slide.classList.add('chain-frontend-page');
                 slide.innerHTML = '<div class="slide-header"><h1>区块链技术开发课程大纲</h1></div><div class="course-section"><div class="course-title"></div></div>';
                 if (stageIndex === 0 || stageIndex === 2) slide.querySelector('.course-section').classList.add('masonry-stage');
@@ -1759,7 +1880,7 @@
                     return;
                 }
                 const slide = document.createElement('div');
-                slide.className = 'slide syllabus-slide';
+                slide.className = 'slide syllabus-slide product-combined-page';
                 slide.style.background = 'linear-gradient(135deg, #fafcff 0%, #fcfaff 50%, #fffafc 100%)';
                 slide.innerHTML = '<div class="slide-header"><h1>产品投研课程大纲</h1></div><div class="course-section"><div class="course-title"></div></div>';
                 slide.querySelector('.course-title').textContent = title;
